@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" class="is-loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Naap — the voice measurement book for tailors</title>
+  <meta name="description" content="Naap lets a tailor speak measurements in Hinglish or Hindi while measuring. It fills the card, reads it back, saves it and sends the order on WhatsApp.">
+  <meta name="theme-color" content="#FAF7F2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Cpath d='M14 40h36M18 40v-6M24 40v-4M30 40v-6M36 40v-4M42 40v-6M48 40v-4' stroke='%23F6E7C1' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600&family=Mukta:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="page" id="page">
+    <div class="stage" id="stage">
+
+      <div class="util">
+        <span>Speaks Hinglish &amp; <span lang="hi">हिंदी</span></span>
+        <a href="#" data-act="how">How it works</a>
+        <span>Built by voice with Wispr Flow</span>
+      </div>
+
+      <header class="nav">
+        <a class="wordmark" href="#" data-act="home" aria-label="Naap home">NAAP <span class="deva" lang="hi">नाप</span></a>
+        <nav class="links" aria-label="Main">
+          <a href="#" data-act="home" aria-current="page">The Rail</a>
+          <a href="#" data-act="book">Naap book</a>
+          <a href="#" data-act="how">How it works</a>
+        </nav>
+        <div class="tools">
+          <button class="search" data-act="find" type="button">
+            <svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.6 15.6 20 20"/></svg>
+            <span>Find customer</span>
+          </button>
+          <button class="bag" id="bookBtn" data-act="book" type="button" aria-label="Open Naap book">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h11.5a2 2 0 0 1 2 2V20H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h11.5"/><path d="M9 8.5h6M9 11.5h4"/></svg>
+            <span class="badge" id="badge">0</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="eyebrow"><span>Voice measurement book</span><i aria-hidden="true"></i><span>For India's tailors</span></div>
+      <h1 class="headline"><span class="w">Bolo</span><span class="w">naap.</span><br class="mbr"><span class="w">Likho</span><span class="w">mat.</span></h1>
+      <p class="tagline">Speak the measurement. Don't write it.</p>
+
+      <div class="rail-zone" id="railZone" aria-label="Garment rail. Scroll sideways and choose a garment to measure.">
+        <svg class="rail-svg" id="railSvg" aria-hidden="true"></svg>
+        <div class="rack" id="rack"></div>
+      </div>
+
+      <div class="foot-left">
+        <div class="hint"><i aria-hidden="true"></i><span id="hintText">Scroll the rail · tap a garment to measure</span></div>
+        <div class="hlabel" id="hLabel" aria-hidden="true"><b id="hName"></b><span id="hMeta"></span></div>
+      </div>
+      <div class="progress" aria-hidden="true"><i id="thumb"></i></div>
+      <div class="foot-right">
+        <p>1.2 crore tailors. Zero typing.<br>Speak the naap, Naap writes it.</p>
+        <a href="#" data-act="book">Open Naap book
+          <svg viewBox="0 0 15 10" aria-hidden="true"><path d="M0 5h13M9 1l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+
+    <!-- Measure studio -->
+    <section class="studio" id="studio" role="dialog" aria-modal="true" aria-labelledby="stTitle" aria-hidden="true">
+      <div class="st-art" aria-hidden="true"><i class="rod"></i><div class="st-fig" id="stFig"></div></div>
+      <div class="st-panel" id="stPanel">
+        <div class="st-head">
+          <div class="st-thumb" id="stThumb" aria-hidden="true"></div>
+          <div>
+            <span class="st-count" id="stCount"></span>
+            <h2 id="stTitle"></h2>
+          </div>
+        </div>
+
+        <div class="st-customer">
+          <label class="fld"><span>Customer</span><input id="inName" autocomplete="off" placeholder="Sunita ji"></label>
+          <label class="fld"><span>WhatsApp number</span><input id="inPhone" inputmode="tel" autocomplete="off" placeholder="98765 43210"></label>
+          <label class="fld"><span>Delivery</span><input id="inDate" type="date"></label>
+        </div>
+
+        <div class="st-voice">
+          <button class="mic" id="mic" type="button" aria-pressed="false" aria-label="Start listening">
+            <span class="pulse" aria-hidden="true"></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
+          </button>
+          <div class="vstat">
+            <b id="vState">Tap the mic and speak</b>
+            <p class="heard" id="vHeard">Try: “Sunita ji, chest 36, kamar saadhe 28, delivery Friday”</p>
+          </div>
+          <div class="lang" role="group" aria-label="Listening language">
+            <button type="button" data-lang="en-IN" aria-pressed="true">Hinglish</button>
+            <button type="button" data-lang="hi-IN" aria-pressed="false" lang="hi">हिंदी</button>
+          </div>
+        </div>
+
+        <form class="type" id="typeForm" autocomplete="off">
+          <label for="typeIn">Or type it — or dictate here with Wispr Flow</label>
+          <div><input id="typeIn" placeholder="waist 31, sleeve saadhe 11, theek hai"><button type="submit">Add</button></div>
+        </form>
+
+        <div class="fields" id="fields"></div>
+
+        <label class="fld notes"><span>Notes</span><input id="inNotes" autocomplete="off" placeholder="Back mein dori, astar lagana hai"></label>
+
+        <div class="st-actions">
+          <button class="ghost" id="readBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>Read back</button>
+          <button class="primary" id="saveBtn" type="button">Save <span>“theek hai”</span></button>
+          <button class="link" id="discardBtn" type="button">Discard</button>
+        </div>
+      </div>
+      <button class="close" id="stClose" type="button">Close <span aria-hidden="true">×</span></button>
+    </section>
+  </div>
+
+  <!-- Naap book drawer -->
+  <aside class="drawer" id="drawer" aria-label="Naap book" aria-hidden="true">
+    <div class="dr-head">
+      <h2>Naap book <span class="chip" id="drCount">0</span></h2>
+      <button class="round" id="drClose" type="button" aria-label="Close Naap book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="dr-find">
+      <label class="sr" for="findIn">Find a customer</label>
+      <input id="findIn" placeholder="Find customer: Sunita, Ramesh…" autocomplete="off">
+      <button class="round mic-sm" id="findMic" type="button" aria-label="Say the customer's name"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
+    </div>
+    <p class="dr-say" id="drSay">Say “Sunita ji ka purana naap batao”</p>
+    <div class="dr-list" id="drList"></div>
+    <div class="dr-foot">
+      <span>Saved only on this phone. No account, no cloud.</span>
+      <button class="link" id="resetBtn" type="button">Reset sample data</button>
+    </div>
+  </aside>
+
+  <!-- How it works -->
+  <div class="how" id="how" role="dialog" aria-modal="true" aria-labelledby="howTitle" aria-hidden="true">
+    <div class="how-card">
+      <h2 id="howTitle">How Naap works</h2>
+      <ol>
+        <li><b>Choose the garment</b><span>Scroll the rail and tap what you are stitching: blouse, kurti, lehenga, kurta…</span></li>
+        <li><b>Measure and speak</b><span>Tap the mic once and keep both hands on the tape. Say it your way: “chest 36, kamar saadhe 28, delivery Friday”.</span></li>
+        <li><b>Hear it back</b><span>Say “bas”. Naap reads the card aloud so you and the customer catch mistakes. Fix one number: “waist 31”.</span></li>
+        <li><b>“Theek hai” saves it</b><span>Send the order on WhatsApp. Next visit, ask: “Sunita ji ka purana naap batao”.</span></li>
+      </ol>
+      <p class="how-note">Voice works in Chrome (Android or desktop) and Edge. Measurements are saved only on this device.</p>
+      <button class="primary" id="howClose" type="button">Start measuring</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="sr" id="live" aria-live="polite"></div>
+
+  <script src="js/parser.js"></script>
+  <script src="js/garments.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/voice.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
